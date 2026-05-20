@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5RVTQ5P6Y7"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5RVTQ5P6Y7');</script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Comfy Clouds</title>
+  <link rel="icon" href="https://www.dropbox.com/scl/fi/wrcs02gb97t13txourfa5/Comfy-Clouds-Website-Logo.png?rlkey=c3sg07goygyn6lexlrry71rbk&st=w7cbgvzw&raw=1" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/policy.css">
+</head>
+<body>
+  <div class="bg-canvas"></div>
+  <div id="header-root"></div>
+
+  <div class="policy-wrapper">
+    <a href="../main/" class="policy-back"><i class="fas fa-arrow-left"></i> Back to Shop</a>
+
+    <div class="policy-container">
+      <span class="policy-eyebrow">Comfy Clouds</span>
+      <h1 class="policy-title">Get in Touch ☁️</h1>
+
+      <div class="contact-cards">
+        <div class="contact-card">
+          <span class="contact-card-icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></span>
+          <h3>Chat with Us</h3>
+          <p>Have a question? Message us on WhatsApp!<br>Available 24/7</p>
+          <a href="https://wa.me/201558868380?text=Hello%20Comfy%20Clouds!%20I%20have%20a%20question%20about..." target="_blank" class="wa-btn">
+            <i class="fab fa-whatsapp"></i> Message Now
+          </a>
+        </div>
+        <div class="contact-card">
+          <span class="contact-card-icon"><i class="fab fa-instagram" style="color:#E1306C;"></i></span>
+          <h3>Social Support</h3>
+          <p>DM us on Instagram for the fastest response.<br><a href="https://www.instagram.com/comfy_clouds_/" target="_blank" style="color:var(--sky-dark);font-weight:700;">@comfy_clouds_</a></p>
+        </div>
+        <div class="contact-card">
+          <span class="contact-card-icon"><i class="fas fa-truck" style="color:var(--sky-dark);"></i></span>
+          <h3>Order Tracking</h3>
+          <p>Standard shipping in Egypt: <strong>3–5 Business Days.</strong> Check WhatsApp for updates!</p>
+        </div>
+      </div>
+
+      <div style="margin-top:36px;padding-top:32px;border-top:1px solid var(--border);">
+        <h2 class="section-title" style="margin-bottom:6px;">Join the Cloud Club ☁️</h2>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:20px;">Subscribe for exclusive drops and comfort tips.</p>
+        <form id="newsletter-form">
+          <div class="newsletter-form">
+            <input type="email" id="email-input" placeholder="your@email.com" required>
+            <button type="submit" id="sub-btn">Subscribe</button>
+          </div>
+        </form>
+        <p id="form-msg" style="font-size:0.85rem;margin-top:10px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-root"></div>
+
+  <script src="../shared/components.js"></script>
+  <script>
+    document.getElementById('header-root').innerHTML = renderAnnouncement() + renderHeader();
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    updateBagUI(); initScrollHandlers();
+
+    const CONTACT_NEWSLETTER_URL = "https://script.google.com/macros/s/AKfycbzUQ1B1icN0VoNmEpHYlTDLg93PFfCal82qZgE73uBFv21Ql-7B5Qax6-GR-WmZbzTmng/exec";
+
+    document.getElementById('newsletter-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById('email-input');
+      const btn = document.getElementById('sub-btn');
+      const msg = document.getElementById('form-msg');
+      btn.disabled = true; btn.innerText = "Joining…"; msg.innerText = "";
+      try {
+        const response = await fetch(CONTACT_NEWSLETTER_URL, {
+          method: 'POST', body: JSON.stringify({ email: emailInput.value.trim() })
+        });
+        const result = await response.json();
+        if (result.result === "success") {
+          msg.style.color = "var(--sky-dark)";
+          msg.innerText = "You're on the list! Welcome to the Cloud Club ☁️✨";
+          document.getElementById('newsletter-form').style.display = 'none';
+        } else if (result.result === "exists") {
+          msg.style.color = "var(--pink)";
+          msg.innerText = "You're already a member! ☁️";
+          btn.disabled = false; btn.innerText = "Subscribe";
+        }
+      } catch (error) {
+        btn.disabled = false; btn.innerText = "Subscribe";
+        msg.style.color = "var(--pink)";
+        msg.innerText = "Something went wrong. Please try again.";
+      }
+    });
+  </script>
+</body>
+</html>

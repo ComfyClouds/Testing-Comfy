@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5RVTQ5P6Y7"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5RVTQ5P6Y7');</script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Placed! | Comfy Clouds</title>
+  <link rel="icon" href="https://www.dropbox.com/scl/fi/wrcs02gb97t13txourfa5/Comfy-Clouds-Website-Logo.png?rlkey=c3sg07goygyn6lexlrry71rbk&st=w7cbgvzw&raw=1" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/policy.css">
+</head>
+<body>
+  <div class="bg-canvas"></div>
+  <div id="header-root"></div>
+
+  <div class="thankyou-wrapper">
+    <div class="thankyou-card">
+      <span class="thankyou-emoji">🌩️</span>
+      <h1 class="thankyou-title">Order Placed!</h1>
+      <p class="thankyou-body">
+        Thank you for choosing Comfy Clouds.<br>
+        We've received your order and will contact you shortly via WhatsApp to confirm.<br><br>
+        If we can't reach you within 2 days, your order may be canceled within a week.<br>
+        We appreciate your understanding ☁️
+      </p>
+      <a href="../main/" class="btn-primary">Keep Shopping</a>
+    </div>
+  </div>
+
+  <div id="footer-root"></div>
+  <script src="../shared/components.js"></script>
+  <script>
+    document.getElementById('header-root').innerHTML = renderAnnouncement() + renderHeader();
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    updateBagUI(); initScrollHandlers();
+  </script>
+</body>
+</html>

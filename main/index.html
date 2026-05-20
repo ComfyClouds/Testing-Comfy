@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5RVTQ5P6Y7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date()); gtag('config', 'G-5RVTQ5P6Y7');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Comfy Clouds</title>
+  <link rel="icon" href="https://www.dropbox.com/scl/fi/wrcs02gb97t13txourfa5/Comfy-Clouds-Website-Logo.png?rlkey=c3sg07goygyn6lexlrry71rbk&st=w7cbgvzw&raw=1" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="./main.css">
+</head>
+<body>
+  <div class="bg-canvas"></div>
+  <div id="header-root"></div>
+
+  <!-- Banner -->
+  <div class="shop-banner" id="shop-banner">
+    <div class="shop-banner-inner">
+      <span class="section-eyebrow" style="color:var(--sky-dark);">Comfy Clouds</span>
+      <h1 class="shop-banner-title">Coming Soon</h1>
+      <p class="shop-banner-sub">The softest Egyptian cotton experience is on its way.</p>
+      <span class="launch-chip">Stay Tuned · May 2026</span>
+    </div>
+  </div>
+
+  <!-- New Arrivals Scroller -->
+  <div class="scroller-section" id="new-arrivals-section" style="display:none;">
+    <div class="scroller-header-row">
+      <div>
+        <h2 class="section-title">New Arrivals</h2>
+        <p class="section-subtitle">Fresh drops, extra soft</p>
+      </div>
+      <div class="scroller-arrows">
+        <button class="scroll-arrow" onclick="scrollArr(-400)"><i class="fas fa-arrow-left"></i></button>
+        <button class="scroll-arrow" onclick="scrollArr(400)"><i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="horizontal-scroller" id="new-scroller"></div>
+  </div>
+
+  <!-- Video Banner -->
+  <div class="video-banner" id="video-banner">
+    <div class="video-wrapper">
+      <video autoplay muted loop playsinline>
+        <source src="https://www.dropbox.com/scl/fi/247368851s7wzzspjo6re/Moving-Comfy-clouds.mp4?rlkey=3uc0c0lwqv2hx0g6et9jzzvpn&st=q43a6c1k&raw=1">
+      </video>
+      <div class="video-overlay">
+        <span class="video-text">Stay Comfy</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" id="loading">
+    <div class="loading-dots">
+      <span></span><span></span><span></span>
+    </div>
+    <p>Gathering the clouds…</p>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="shop-section" id="shop-section">
+    <div class="shop-section-header" id="shop-section-header" style="display:none;">
+      <h2 class="section-title" id="grid-title">All Products</h2>
+      <p class="section-subtitle" id="grid-subtitle">Explore the full collection</p>
+    </div>
+    <div class="shop-grid" id="main-grid"></div>
+  </div>
+
+  <div id="footer-root"></div>
+
+  <!-- SEO Hidden Catalog -->
+  <div style="display:none;" aria-hidden="true">
+    <h2>Comfy Clouds Product Catalog | Premium Egyptian Loungewear</h2>
+    <p>Comfy Clouds provides the softest, premium quality apparel made in Egypt. Specializing in character-themed loungewear, matching sets, and ultra-soft cotton basics.</p>
+  </div>
+
+  <script src="../shared/components.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

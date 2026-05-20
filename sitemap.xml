@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://comfycloudseg.store/</loc>
+    <lastmod>2026-03-12</lastmod>
+    <priority>1.00</priority>
+  </url>
+  <url>
+    <loc>https://comfycloudseg.store/main/</loc>
+    <lastmod>2026-03-12</lastmod>
+    <priority>0.90</priority>
+  </url>
+
+  <url>
+    <loc>https://comfycloudseg.store/shipping/</loc>
+    <priority>0.30</priority>
+  </url>
+  <url>
+    <loc>https://comfycloudseg.store/refunds/</loc>
+    <priority>0.30</priority>
+  </url>
+  <url>
+    <loc>https://comfycloudseg.store/terms/</loc>
+    <priority>0.30</priority>
+  </url>
+  <url>
+    <loc>https://comfycloudseg.store/privacy/</loc>
+    <priority>0.30</priority>
+  </url>
+  <url>
+    <loc>https://comfycloudseg.store/contact-us/</loc>
+    <priority>0.50</priority>
+  </url>
+
+  </urlset>

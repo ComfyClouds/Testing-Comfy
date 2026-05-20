@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5RVTQ5P6Y7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date()); gtag('config', 'G-5RVTQ5P6Y7');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Comfy Clouds</title>
+  <link rel="icon" href="https://www.dropbox.com/scl/fi/wrcs02gb97t13txourfa5/Comfy-Clouds-Website-Logo.png?rlkey=c3sg07goygyn6lexlrry71rbk&st=w7cbgvzw&raw=1" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="./checkout.css">
+</head>
+<body>
+  <div class="bg-canvas"></div>
+  <div id="header-root"></div>
+
+  <div class="checkout-wrapper">
+    <div class="checkout-container" id="main-checkout-area">
+
+      <!-- Header -->
+      <div class="checkout-head">
+        <a href="../main/" class="back-link" id="back-to-shop">
+          <i class="fas fa-arrow-left"></i> Back to Shop
+        </a>
+        <h1 class="checkout-title">Your Bag</h1>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cart-items"></div>
+
+      <!-- Form + Total -->
+      <div id="checkout-form-wrapper">
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal-display">—</span>
+          </div>
+          <div class="summary-row delivery-row">
+            <span id="delivery-label">Delivery</span>
+            <span id="delivery-val">Select city</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <span id="final-total">0</span>
+            <span class="egp-label"> EGP</span>
+          </div>
+        </div>
+
+        <!-- Delivery Form -->
+        <div class="form-section">
+          <h3 class="form-section-title">Delivery Details</h3>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="c-name" class="form-input" placeholder="Your full name">
+            </div>
+            <div class="form-field">
+              <label class="form-label">Phone</label>
+              <input type="tel" id="c-phone" class="form-input" placeholder="01xxxxxxxxx">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label">Delivery Location</label>
+            <select id="c-city" class="form-input" onchange="toggleMetroOptions(); updateTotal()">
+              <option value="" disabled selected>Select your city</option>
+              <option value="Cairo">Cairo</option>
+              <option value="Giza">Giza</option>
+              <option value="Helwan">Helwan</option>
+              <option value="Kerdasa">Kerdasa</option>
+              <option value="Al Saf">Al Saf</option>
+              <option value="Al Ayat">Al Ayat</option>
+              <option value="Damietta">Damietta</option>
+              <option value="Gharbia">Gharbia</option>
+              <option value="Beheira">Beheira</option>
+              <option value="Dakahlia">Dakahlia</option>
+              <option value="Qalyubia">Qalyubia</option>
+              <option value="Sharqia">Sharqia</option>
+              <option value="Alexandria">Alexandria</option>
+              <option value="Kafr El Sheikh">Kafr El Sheikh</option>
+              <option value="Monufia">Monufia</option>
+              <option value="Fayum">Fayum</option>
+              <option value="Beni Suef">Beni Suef</option>
+              <option value="Minya">Minya</option>
+              <option value="Assiut">Assiut</option>
+              <option value="Sohag">Sohag</option>
+              <option value="Qena">Qena</option>
+              <option value="Luxor">Luxor</option>
+              <option value="Al Wadi Al Gadid">Al Wadi Al Gadid</option>
+              <option value="North &amp; South Sinai">North &amp; South Sinai</option>
+              <option value="Metro">Metro (Line 1 Station)</option>
+            </select>
+          </div>
+
+          <div class="form-field" id="metro-field" style="display:none;">
+            <label class="form-label">Metro Station</label>
+            <select id="metro-stations" class="form-input" onchange="updateTotal()">
+              <option value="" disabled selected>Select Line 1 Station</option>
+              <option value="Helwan">Helwan</option>
+              <option value="Ain Helwan">Ain Helwan</option>
+              <option value="Helwan University">Helwan University</option>
+              <option value="Wadi Hof">Wadi Hof</option>
+              <option value="Hadayek Helwan">Hadayek Helwan</option>
+              <option value="El-Maasara">El-Maasara</option>
+              <option value="Tora El-Asmant">Tora El-Asmant</option>
+              <option value="Kozzika">Kozzika</option>
+              <option value="Tora El-Balad">Tora El-Balad</option>
+              <option value="Sakanat El-Maadi">Sakanat El-Maadi</option>
+              <option value="Maadi">Maadi</option>
+              <option value="Hadayek El-Maadi">Hadayek El-Maadi</option>
+              <option value="Dar El-Salam">Dar El-Salam</option>
+              <option value="El-Zahraa">El-Zahraa</option>
+              <option value="Mar Girgis">Mar Girgis</option>
+              <option value="El-Malek El-Saleh">El-Malek El-Saleh</option>
+              <option value="Al-Sayeda Zeinab">Al-Sayeda Zeinab</option>
+              <option value="Saad Zaghloul">Saad Zaghloul</option>
+              <option value="Sadat">Sadat</option>
+              <option value="Nasser">Nasser</option>
+              <option value="Orabi">Orabi</option>
+              <option value="Al-Shohadaa">Al-Shohadaa (Ramses)</option>
+              <option value="Ghamra">Ghamra</option>
+              <option value="El-Demerdash">El-Demerdash</option>
+              <option value="Manshiet El-Sadr">Manshiet El-Sadr</option>
+              <option value="Kobri El-Qobba">Kobri El-Qobba</option>
+              <option value="Hammamat El-Qobba">Hammamat El-Qobba</option>
+              <option value="Saray El-Qobba">Saray El-Qobba</option>
+              <option value="Hadayek El-Zaitoun">Hadayek El-Zaitoun</option>
+              <option value="Helmet El-Zaitoun">Helmet El-Zaitoun</option>
+              <option value="El-Matareya">El-Matareya</option>
+              <option value="Ain Shams">Ain Shams</option>
+              <option value="Ezbet El-Nakhl">Ezbet El-Nakhl</option>
+              <option value="El-Marg">El-Marg</option>
+              <option value="New El-Marg">New El-Marg</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label">Address</label>
+            <input type="text" id="c-addr" class="form-input" placeholder="Detailed Address">
+          </div>
+
+          <div class="promo-row">
+            <div class="form-field" style="flex:1;">
+              <label class="form-label">Promo Code</label>
+              <input type="text" id="c-promo" class="form-input" placeholder="Enter code">
+            </div>
+            <button class="promo-apply-btn" id="promo-apply-btn" onclick="applyPromo()">Apply</button>
+          </div>
+        </div>
+
+        <!-- Place Order -->
+        <button class="place-order-btn" id="submit-order-btn" onclick="placeOrder()">
+          <span>Complete Order</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <!-- Trust Badges -->
+        <div class="checkout-trust">
+          <span><i class="fas fa-lock"></i> Secure</span>
+          <span><i class="fas fa-shield-alt"></i> Protected</span>
+          <span><i class="fas fa-truck"></i> Fast Delivery</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-root"></div>
+
+  <script src="../shared/components.js"></script>
+  <script src="./checkout.js"></script>
+</body>
+</html>
